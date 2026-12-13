@@ -47,10 +47,9 @@ h1,h2,h3,p{margin:0}
 
 /* language toggle */
 .lang{position:fixed;z-index:20;top:calc(env(safe-area-inset-top) + 10px);inset-inline-end:calc(env(safe-area-inset-right) + 12px);
-  min-width:56px;min-height:44px;padding:0 16px;border:1px solid var(--walnut);border-radius:999px;background:rgba(245,237,224,.92);
-  color:var(--walnut);font:500 1rem/1 var(--body);cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.lang:hover{background:var(--sand)}
-
+  min-width:52px;min-height:40px;padding:0 14px;border:1px solid var(--walnut);border-radius:999px;background:rgba(245,237,224,.6);
+  color:var(--walnut);font:500 .95rem/1 var(--body);cursor:pointer;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .3s ease,opacity .3s ease}
 /* hero */
 .hero{position:relative;padding:76px 0 44px;text-align:center;overflow:hidden}
 .corner{position:absolute;mix-blend-mode:multiply;pointer-events:none;width:30%;max-width:130px}
@@ -309,6 +308,11 @@ if("IntersectionObserver" in window&&!rm){
   ho.observe($("hero"));
 }else{document.querySelectorAll(".rv").forEach(function(el){el.classList.add("in")})}
 })();
+/* hide language button while scrolling down, show when scrolling up */
+(function(){var b=$("langBtn"),y=window.pageYOffset||0,tk=false;
+window.addEventListener("scroll",function(){if(tk)return;tk=true;
+requestAnimationFrame(function(){var c=window.pageYOffset||0;
+b.classList.toggle("away",c>y&&c>120);y=c;tk=false})},{passive:true})})();
 </script>
 </body>
 </html>
