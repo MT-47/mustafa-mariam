@@ -226,9 +226,9 @@ html[lang=en] .dua img{display:none}
 <script>
 /* ===== CONFIG ===== */
 var CONFIG = {
-  MAP_URL: "https://maps.app.goo.gl/CF4AKunVCR2voMCY9",                                   // placeholder: button stays hidden until set
-  SITE_URL: "https://mt-47.github.io/mustafa-mariam/", // placeholder: replace mustafa-mariam (also in <head> meta tags)
-  OG_IMAGE: "assets/og.jpg",                      // placeholder: add this file (also in <head> meta tags)
+  MAP_URL: "https://maps.app.goo.gl/CF4AKunVCR2voMCY9",
+  SITE_URL: "https://mt-47.github.io/mustafa-mariam/",
+  OG_IMAGE: "assets/og.jpg",
   PHONE_GROOM: "201142721234",
   PHONE_BRIDE: "201064239646",
   EVENT_ISO: "2026-12-25T18:30:00+02:00",         // Africa/Cairo
@@ -281,7 +281,7 @@ function setLang(l,save){
   tick(true);
 }
 /* map */
-var mapOk=CONFIG.MAP_URL&&CONFIG.MAP_URL!=="https://maps.app.goo.gl/CF4AKunVCR2voMCY9";
+var mapOk=CONFIG.MAP_URL&&CONFIG.MAP_URL!=="#";
 if(mapOk){$("mapBtn").href=CONFIG.MAP_URL;$("mapBtn").hidden=false}
 
 /* countdown */
